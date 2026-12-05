@@ -41,17 +41,38 @@
     />
     <meta name="twitter:image" content="https://warrior.strikingventures.com/versus/share-run.jpg" />
     <style>body{background:#101b19;margin:0}</style>
-    <script type="module" crossorigin src="/assets/main-CMs5NVvk.js"></script>
+    <script type="module" crossorigin src="/assets/main-BjL7jlqU.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/instrument-sans-BnCkhnUL.js">
     <link rel="modulepreload" crossorigin href="/assets/next-image-BoMPnsxQ.js">
     <link rel="modulepreload" crossorigin href="/assets/play-sink-CWTf5L-A.js">
     <link rel="stylesheet" crossorigin href="/assets/instrument-sans-DCIuJKHS.css">
     <link rel="stylesheet" crossorigin href="/assets/play-sink-MoST9vgQ.css">
-    <link rel="stylesheet" crossorigin href="/assets/main-CPrRPtR4.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-BQ-kMjMJ.css">
     <link rel="stylesheet" crossorigin href="/assets/latin-700-KCEguXI0.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--
+      The first screen before the script runs (a phone can wait 1 to 3 s for
+      it): the landing's own hero, with its classes, so the page is not black.
+      React replaces it on its first render. Any address with a query goes
+      somewhere else, so there the hero is taken out before it paints.
+    --><div class="vs vx" id="first-paint"><div class="wl"><section class="wl-cine" aria-label="Warrior trailer">
+      <img class="wl-cine-video" src="/versus/trailer/trailer.jpg" alt="" fetchpriority="high" />
+      <div class="wl-cine-shade" aria-hidden="true"></div>
+      <div class="wl-cine-copy">
+        <p class="wl-cine-meta">4,000 years &middot; six ages</p>
+        <h1 class="wl-cine-h">Fight history&rsquo;s greatest fighters. <em>Find out who really wins.</em></h1>
+        <p class="wl-cine-tag">Warrior is a fighting game with a film for every matchup. Fighters from 4,000 years of history, each fighting the way his style really trained, in real time.</p>
+        <div class="wl-row wl-cine-row">
+          <a class="wl-btn wl-gold" href="/?play">Play free &rarr;</a>
+          <a class="wl-btn wl-watch" href="/?films">&#9654; Watch a film free</a>
+        </div>
+      </div>
+    </section></div></div></div>
+    <script>
+      if (location.search) document.getElementById('first-paint').remove();
+      else document.documentElement.dataset.painted = '';
+    </script>
     <noscript>
       <p>Warrior is a fight game and simulation built from research. Read without the game:</p>
       <a href="/vs/">Who would win? Every matchup</a>
