@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Warrior: fight through history</title>
+    <title>Warrior: the films</title>
     <meta
       name="description"
       content="History's fighters, hand to hand, in short films. A Viking, a samurai, a Zulu, a Roman. Free to watch."
@@ -20,28 +20,29 @@
     <link rel="canonical" href="https://warrior.strikingventures.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Warrior" />
-    <meta property="og:title" content="Fight history's greatest fighters. Can you change the ending?" />
+    <meta property="og:title" content="Warrior: the films" />
     <meta
       property="og:description"
       content="History's fighters, hand to hand, in short films. A Viking, a samurai, a Zulu, a Roman. Free to watch."
     />
     <meta property="og:url" content="https://warrior.strikingventures.com/" />
-    <meta property="og:image" content="https://warrior.strikingventures.com/versus/share-run.jpg" />
+    <meta property="og:image" content="https://warrior.strikingventures.com/versus/share-films.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Six fighters from six ages of history above the words Fight through history."
+      content="A Viking, a samurai and a Zulu beside the words History&rsquo;s fighters, hand to hand."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fight history's greatest fighters. Can you change the ending?" />
+    <meta name="twitter:title" content="Warrior: the films" />
     <meta
       name="twitter:description"
       content="History's fighters, hand to hand, in short films. A Viking, a samurai, a Zulu, a Roman. Free to watch."
     />
-    <meta name="twitter:image" content="https://warrior.strikingventures.com/versus/share-run.jpg" />
+    <meta name="twitter:image" content="https://warrior.strikingventures.com/versus/share-films.jpg" />
+    <link rel="preload" as="image" href="/versus/trailer/trailer.jpg" fetchpriority="high" />
     <style>body{background:#101b19;margin:0}</style>
-    <script type="module" crossorigin src="/assets/main-B2ISS7X5.js"></script>
+    <script type="module" crossorigin src="/assets/main-tnWnxmax.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/instrument-sans-BnCkhnUL.js">
     <link rel="modulepreload" crossorigin href="/assets/next-image-BoMPnsxQ.js">
     <link rel="modulepreload" crossorigin href="/assets/play-sink-CWTf5L-A.js">
@@ -53,27 +54,44 @@
   </head>
   <body>
     <div id="root"><!--
-      The first screen before the script runs (a phone can wait 1 to 3 s for
-      it): the landing's own face-off, with its classes and without the two
-      portraits (the pair changes each week), so the page is not black.
-      React replaces it on its first render. Any address with a query goes
-      somewhere else, so there the hero is taken out before it paints.
-    --><div class="vs vx" id="first-paint"><div class="wl"><section class="wl-face" aria-label="Fight of the week">
-      <p class="wl-face-live"><i aria-hidden="true"></i><b>Fight of the week</b></p>
-      <div class="wl-face-duo">
-        <a class="wl-face-side" data-side="l" href="/?fotw" aria-label="This week&rsquo;s fight"></a>
-        <a class="wl-face-side" data-side="r" href="/?fotw" aria-label="This week&rsquo;s fight"></a>
-        <span class="wl-face-seam" aria-hidden="true"></span>
-        <em class="wl-face-vs" aria-hidden="true">vs</em>
+      The first screen before the script runs (a slow phone waits seconds for
+      it): the top of the sign-up page (components/versus-invite), with its
+      own classes and words, and the trailer's still in place of the video.
+      React replaces it on its first render, and an email typed here is kept
+      (lib/first-paint). An address with a query goes somewhere else, and
+      someone signed in goes to the Library, so there it is taken out before
+      it paints. tests/versus-first-paint.test.ts holds the words in step.
+    --><div class="vs vx" id="first-paint"><div class="wi"><header class="wi-hero">
+      <img class="wi-film" src="/versus/trailer/trailer.jpg" alt="" />
+      <button type="button" class="wi-label wi-sound">Watch with sound</button>
+      <div class="wi-top">
+        <span class="wi-label wi-mark">Warrior</span>
+        <button type="button" class="wi-label wi-in">Sign in</button>
       </div>
-      <h1 class="wl-face-h">Pick your corner. <em>Fight.</em></h1>
-    </section></div></div></div>
+      <div class="wi-body">
+        <span class="wi-label wi-chip">The films</span>
+        <h1>History&rsquo;s fighters, <em>hand to hand.</em></h1>
+        <p class="wi-lede">A Viking, a samurai, a Zulu, a Roman. History&rsquo;s fighters in short films, the same faces every time. Sign up to watch them all in one place.</p>
+        <form class="wi-form" onsubmit="return false">
+          <label class="wi-sr" for="first-email">Email address</label>
+          <input id="first-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@email.com" />
+          <button type="button">Watch the films</button>
+        </form>
+        <p class="wi-fine">Free, no card. We email you a sign-in link. By making an account you agree to the <a href="/terms/">terms</a> and <a href="/privacy/">privacy policy</a>.</p>
+      </div>
+    </header></div></div></div>
     <script>
-      if (location.search) document.getElementById('first-paint').remove();
-      else document.documentElement.dataset.painted = '';
+      (function () {
+        var known = /(access_token|refresh_token|error)=/.test(location.hash);
+        try {
+          known = known || !!localStorage.getItem('warrior.auth');
+        } catch (e) {}
+        if (location.search || known) document.getElementById('first-paint').remove();
+        else document.documentElement.dataset.painted = '';
+      })();
     </script>
     <noscript>
-      <p>Warrior is a fight game and simulation built from research. Read without the game:</p>
+      <p>Warrior is a film series and a fight simulation built from research. Read without the films:</p>
       <a href="/vs/">Who would win? Every matchup</a>
       <a href="/styles/">Style vs style</a>
       <a href="/fighters/">The fighters</a>
